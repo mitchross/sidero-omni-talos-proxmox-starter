@@ -34,13 +34,10 @@ You’ll learn how to set up Omni, connect it to Proxmox using the official infr
 ---
 
 > [!IMPORTANT]
-> **Updated for Talos 1.13 / Omni v1.9 (2026-07).** Talos 1.13 replaced the
-> install/upgrade flow with the LifecycleService API, which **requires an
-> explicit `machine.install.disk`** — the cluster template now ships this as
-> the `install-disk` patch. Without it, freshly provisioned VMs sit at
-> `stage=UPGRADING, configuptodate=false` forever with **no error surfaced
-> anywhere**. Keep `omnictl` on the same release as your Omni server
-> (`OMNI_IMG_TAG` in `omni/omni.env.example`).
+> **Omni v1.15.2 and Talos v1.13.14.** Match `omnictl` to your Omni server.
+> Review the Omni license before setting `EULA_ACCEPT_NAME` and `EULA_ACCEPT_EMAIL` in `omni.env`.
+> Omni rejects `machine.install.disk` patches. Each supplied cluster VM has one eligible disk.
+> [Select the install disk](https://docs.siderolabs.com/omni/omni-cluster-setup/select-the-install-disk) before provisioning a machine with multiple disks.
 
 ## The starter family (which repo do I want?)
 

@@ -409,10 +409,10 @@ the extensions, copy the schematic) instead of hand-writing them:
 
 ```bash
 docker run --rm -i \
-  ghcr.io/siderolabs/imager:v1.13.5 \
+  ghcr.io/siderolabs/imager:v1.13.14 \
   iso \
-  --system-extension-image ghcr.io/siderolabs/nonfree-kmod-nvidia:<driver>-v1.13.5 \
-  --system-extension-image ghcr.io/siderolabs/nvidia-container-toolkit:<driver>-v1.13.5-<toolkit>
+  --system-extension-image ghcr.io/siderolabs/nonfree-kmod-nvidia:<driver>-v1.13.14 \
+  --system-extension-image ghcr.io/siderolabs/nvidia-container-toolkit:<driver>-v1.13.14-<toolkit>
 ```
 
 **Solution 2**: Check Proxmox console/tty settings

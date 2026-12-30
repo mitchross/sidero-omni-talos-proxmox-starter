@@ -5,9 +5,9 @@ name: talos-prod-cluster
 labels:
   cluster-id: "1"
 kubernetes:
-  version: v1.36.2
+  version: v1.36.8
 talos:
-  version: v1.13.5
+  version: v1.13.14
 patches:
   - name: disable-default-cni
     inline:
@@ -27,18 +27,7 @@ patches:
           nameservers:
             - 192.168.10.1
             - 1.1.1.1
-  # MANDATORY on Talos 1.13+: the LifecycleService install/upgrade flow
-  # requires an explicit machine.install.disk. Without it, freshly
-  # provisioned VMs wedge at stage UPGRADING / configuptodate=false forever
-  # with NO error surfaced anywhere. Proxmox virtio-scsi-single + scsi0
-  # presents as /dev/sda on every class in this template; a class with a
-  # different bus (e.g. NVMe passthrough -> /dev/nvme0n1) needs a
-  # per-machineset override.
-  - name: install-disk
-    inline:
-      machine:
-        install:
-          disk: /dev/sda
+  # Omni selects the sole eligible disk in each supplied VM class.
 ---
 kind: ControlPlane
 machineClass:

@@ -1,8 +1,6 @@
 services:
   omni-infra-provider-proxmox:
-    # Use local build with advanced VM options (disk, CPU, network features)
-    # To revert to upstream: ghcr.io/siderolabs/omni-infra-provider-proxmox:latest
-    image: ghcr.io/siderolabs/omni-infra-provider-proxmox:latest@sha256:96433a9747ffc2649b5be114bc6bd8034cc59972e21e73297c8b619940bcc5bf
+    image: ghcr.io/siderolabs/omni-infra-provider-proxmox:v0.4.0@sha256:9d12ce1671f6208978e94d6fb98b41518a07923a296aaec2bd31645eb33cd02a
     container_name: omni-infra-provider-proxmox
     env_file:
       - .env
